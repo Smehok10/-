@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#040506">
+    <title>Автосервис Москва</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+
+            --color-void-black: #040506;
+            --color-ink: #07080a;
+            --color-obsidian: #111214;
+            --color-graphite: #1b1c1e;
+            --color-smoke: #6a6b6c;
+            --color-ash: #9c9c9d;
+            --color-mist: #e6e6e6;
+            --color-iron: #454647;
+            --color-slate: #2f3031;
+            --color-pure-white: #ffffff;
+            --color-coral-pulse: #ff6363;
+
+            --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+            --shadow-key:
+                rgba(255, 255, 255, 0.05) 0px 1px 0px 0px inset,
+                rgba(255, 255, 255, 0.25) 0px 0px 0px 1px,
+                rgba(0, 0, 0, 0.2) 0px -1px 0px 0px inset;
+            --shadow-btn:
+                rgba(0, 0, 0, 0.03) 0px 7px 3px 0px,
+                rgba(0, 0, 0, 0.25) 0px 4px 4px 0px;
+
+            --radius-card: 16px;
+            --radius-small: 8px;
+            --radius-badge: 6px;
+            --radius-pill: 99999px;
+
+            --page-max: 1200px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--color-void-black);
+            color: var(--color-ash);
+            font-family: var(--font-inter);
+            font-size: 16px;
+            line-height: 1.15;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+
+        ::selection {
+            background: var(--color-coral-pulse);
+            color: var(--color-void-black);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--color-mist);
+            outline-offset: 2px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--page-max);
+            margin: 0 auto;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+        }
+
+        /* ---------- Navigation ---------- */
+
+        .nav {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 1152px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 8px 12px 8px 16px;
+            background: rgba(4, 5, 6, 0.55);
+            -webkit-backdrop-filter: blur(48px);
+            backdrop-filter: blur(48px);
+            border: 1px solid #363739;
+            border-radius: var(--radius-small);
+            z-index: 100;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--color-pure-white);
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 12px;
+            height: 12px;
+            background: var(--color-coral-pulse);
+            transform: rotate(45deg);
+            flex: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            color: var(--color-ash);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { color: var(--color-pure-white); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: var(--radius-small);
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--color-mist);
+            color: var(--color-iron);
+            padding: 12px 20px;
+            box-shadow: var(--shadow-btn);
+        }
+
+        .btn-primary:hover { background: #f2f2f2; }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--color-ash);
+            border-color: #363739;
+            padding: 12px 20px;
+        }
+
+        .btn-ghost:hover {
+            color: var(--color-pure-white);
+            border-color: var(--color-smoke);
+        }
+
+        .btn-nav {
+            padding: 8px 12px;
+            font-size: 13px;
+            background: var(--color-mist);
+            color: var(--color-iron);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* ---------- Hero ---------- */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 160px 0 120px;
+            text-align: center;
+            border-bottom: 1px solid var(--color-graphite);
+        }
+
+        .hero-art {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-wash {
+            position: absolute;
+            left: 50%;
+            top: 26%;
+            width: min(1200px, 150vw);
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(
+                circle,
+                rgba(4, 63, 150, 0.75) 0%,
+                rgba(6, 18, 37, 0.35) 42%,
+                rgba(6, 18, 37, 0) 70%
+            );
+        }
+
+        .hero-bar {
+            position: absolute;
+            background: var(--color-coral-pulse);
+            filter: blur(40px);
+        }
+
+        .hero-bar--a {
+            width: 220px;
+            height: 640px;
+            left: -140px;
+            top: -160px;
+            transform: rotate(28deg);
+            opacity: 0.7;
+        }
+
+        .hero-bar--b {
+            width: 160px;
+            height: 520px;
+            right: -160px;
+            bottom: -220px;
+            transform: rotate(-18deg);
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--color-graphite);
+            color: var(--color-pure-white);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: var(--radius-badge);
+        }
+
+        .hero h1 {
+            margin: 24px 0 16px;
+            font-size: clamp(34px, 6.2vw, 56px);
+            line-height: 1.17;
+            font-weight: 400;
+            letter-spacing: 0.22px;
+            color: var(--color-pure-white);
+            text-wrap: balance;
+        }
+
+        .hero-sub {
+            max-width: 480px;
+            margin: 0 auto 32px;
+            font-size: 16px;
+            line-height: 1.15;
+            color: var(--color-ash);
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta {
+            margin: 24px 0 0;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-smoke);
+        }
+
+        /* ---------- Sections ---------- */
+
+        .section {
+            padding: 96px 0;
+        }
+
+        section { scroll-margin-top: 96px; }
+
+        .section-head {
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--color-smoke);
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: 32px;
+            line-height: 1.15;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: var(--color-pure-white);
+            text-wrap: balance;
+        }
+
+        .section-head p {
+            margin: 0;
+            max-width: 560px;
+            font-size: 16px;
+            line-height: 1.15;
+            color: var(--color-ash);
+        }
+
+        /* ---------- Feature cards ---------- */
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            padding: 24px;
+            border-radius: var(--radius-card);
+            background: transparent;
+            box-shadow: var(--shadow-key);
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-pill);
+            background: var(--color-obsidian);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .icon-box svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--color-mist);
+            stroke-width: 1.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+            line-height: 1.2;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            color: var(--color-pure-white);
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.15;
+            color: var(--color-ash);
+        }
+
+        /* ---------- Prices ---------- */
+
+        .tile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .tile {
+            padding: 8px;
+            border: 1px solid #363739;
+            border-radius: var(--radius-small);
+            background: transparent;
+        }
+
+        .tile-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tile-text { min-width: 0; }
+
+        .tile-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-pure-white);
+        }
+
+        .tile-meta {
+            margin-top: 2px;
+            font-size: 12px;
+            color: var(--color-smoke);
+        }
+
+        .tile-price {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-mist);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .price-note {
+            margin: 16px 0 0;
+            font-size: 12px;
+            color: var(--color-smoke);
+        }
+
+        /* ---------- Contacts ---------- */
+
+        .contact-panel {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+            padding: 24px;
+            border: 1px solid #363739;
+            border-radius: var(--radius-card);
+            background: transparent;
+            box-shadow: var(--shadow-key);
+        }
+
+        .contact-panel h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+            line-height: 1.2;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            color: var(--color-pure-white);
+        }
+
+        .contact-panel p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.15;
+            color: var(--color-ash);
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 16px;
+            align-content: center;
+        }
+
+        .contact-list dt {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--color-smoke);
+            margin-bottom: 4px;
+        }
+
+        .contact-list dd {
+            margin: 0;
+            font-size: 16px;
+            color: var(--color-pure-white);
+        }
+
+        .contact-list a {
+            color: var(--color-mist);
+            text-decoration: none;
+            border-bottom: 1px solid #363739;
+        }
+
+        .contact-list a:hover {
+            color: var(--color-pure-white);
+            border-bottom-color: var(--color-smoke);
+        }
+
+        /* ---------- Social links ---------- */
+
+        .social-head {
+            margin: 32px 0 16px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--color-smoke);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .social-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid #363739;
+            border-radius: var(--radius-small);
+            background: transparent;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .social-card:hover { border-color: var(--color-smoke); }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-pill);
+            background: var(--color-obsidian);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--color-mist);
+            stroke-width: 1.75;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .social-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-pure-white);
+        }
+
+        .social-handle {
+            font-size: 12px;
+            color: var(--color-smoke);
+            overflow-wrap: anywhere;
+        }
+
+        .social-card:hover .social-icon svg { stroke: var(--color-pure-white); }
+        .social-card:hover .social-name { color: var(--color-pure-white); }
+
+        /* ---------- Footer ---------- */
+
+        .footer {
+            border-top: 1px solid var(--color-graphite);
+            padding: 24px 0;
+            text-align: center;
+        }
+
+        .footer-meta {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-smoke);
+        }
+
+        /* ---------- Responsive ---------- */
+
+        @media (max-width: 900px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .contact-panel { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            .tile-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .nav { gap: 8px; padding: 8px; }
+            .nav-links { display: none; }
+            .brand { font-size: 12px; }
+            .btn-nav { padding: 8px 10px; font-size: 12px; }
+            .hero { padding: 140px 0 96px; }
+            .section { padding: 64px 0; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .hero-actions .btn { width: 100%; }
+            .card { padding: 20px; }
+            .contact-panel { padding: 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <nav class="nav" aria-label="Основная навигация">
+        <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Москва Автосервис</span>
+        </a>
+        <div class="nav-links">
+            <a href="#services">Услуги</a>
+            <a href="#prices">Цены</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+        <a class="btn btn-nav" href="#contacts">Записаться</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-wash"></div>
+                <div class="hero-bar hero-bar--a"></div>
+                <div class="hero-bar hero-bar--b"></div>
+            </div>
+            <div class="container hero-content">
+                <span class="badge">Работаем 365 дней в году</span>
+                <h1>Ремонт и обслуживание без лишних ходов</h1>
+                <p class="hero-sub">
+                    Диагностика, замена расходников и ремонт подвески в Москве.
+                    Приезжайте в автосервис или вызываем на адрес — скажем, когда приедем.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#contacts">Записаться</a>
+                    <a class="btn btn-ghost" href="#prices">Смотреть цены</a>
+                </div>
+                <p class="hero-meta">Москва | 09:00–22:00 | Без предоплаты</p>
+            </div>
+        </section>
+
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Услуги</p>
+                    <h2>Всё, что нужно машине</h2>
+                    <p>Делаем по регламенту и объясняем, что именно сделано и что можно подождать.</p>
+                </div>
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M6 14h4"/></svg>
+                        </div>
+                        <h3>Диагностика</h3>
+                        <p>Компьютерная и визуальная проверка, поиск ошибок по электронике. Сдаём отчёт с описанием, что нужно менять.</p>
+                    </article>
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 17V9l8-5 8 5v8"/><path d="M4 12h16"/><path d="M9 20v-5h6v5"/></svg>
+                        </div>
+                        <h3>Обслуживание и масло</h3>
+                        <p>Замена масла и фильтров по регламенту производителя, проверка уровней и состояния.</p>
+                    </article>
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+                        </div>
+                        <h3>Подвеска и рулевое</h3>
+                        <p>Ремонт стоек, шаровых, наконечников и ступичных подшипников. Выставляем развал-схождение.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="prices">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Цены</p>
+                    <h2>Ориентиры по работе</h2>
+                    <p>Точную стоимость называем до начала работ — больше не добавляем после.</p>
+                </div>
+                <div class="tile-grid">
+                    <div class="tile">
+                        <div class="tile-top">
+                            <div class="tile-text">
+                                <div class="tile-name">Компьютерная диагностика</div>
+                                <div class="tile-meta">легковой автомобиль</div>
+                            </div>
+                            <div class="tile-price">от 2 000 ₽</div>
+                        </div>
+                    </div>
+                    <div class="tile">
+                        <div class="tile-top">
+                            <div class="tile-text">
+                                <div class="tile-name">Замена масла и фильтров</div>
+                                <div class="tile-meta">пакет, совместимо с регламентом</div>
+                            </div>
+                            <div class="tile-price">от 3 500 ₽</div>
+                        </div>
+                    </div>
+                    <div class="tile">
+                        <div class="tile-top">
+                            <div class="tile-text">
+                                <div class="tile-name">Ремонт подвески</div>
+                                <div class="tile-meta">одна стойка с опорой</div>
+                            </div>
+                            <div class="tile-price">от 8 000 ₽</div>
+                        </div>
+                    </div>
+                    <div class="tile">
+                        <div class="tile-top">
+                            <div class="tile-text">
+                                <div class="tile-name">Тормозная система</div>
+                                <div class="tile-meta">колодки + диски, комплект</div>
+                            </div>
+                            <div class="tile-price">от 6 500 ₽</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="price-note">Цены ориентировочные: итог зависит от модели автомобиля и состояния узлов.</p>
+            </div>
+        </section>
+
+        <section class="section" id="contacts">
+            <div class="container">
+                <div class="section-head">
+                    <p class="eyebrow">Контакты</p>
+                    <h2>Заезжайте или вызовите</h2>
+                </div>
+                <div class="contact-panel">
+                    <div>
+                        <h3>Автосервис по адресу</h3>
+                        <p>
+                            Если машину нужно отремонтировать прямо сейчас — позвоните, подскажем свободное время
+                            и снимаем с выезда, когда есть куда поставить.
+                        </p>
+                    </div>
+                    <dl class="contact-list">
+                        <div>
+                            <dt>Адрес</dt>
+                            <dd>Москва, Ленинградский проспект, 74</dd>
+                        </div>
+                        <div>
+                            <dt>Телефон</dt>
+                            <dd><a href="tel:+74950000000">+7 (495) 000-00-00</a></dd>
+                        </div>
+                        <div>
+                            <dt>Часы</dt>
+                            <dd>Ежедневно 09:00–22:00</dd>
+                        </div>
+                    </dl>
+                </div>
+                <p class="social-head">Мы в соцсетях</p>
+                <div class="social-grid">
+                    <a class="social-card" href="https://t.me/" target="_blank" rel="noopener">
+                        <div class="social-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M5.33 10.19c0-2.09-.67-5.48-1.79-5.48-.97 0-1.88.67-1.88 2.49 0 .97.67 2.24 1.88 2.78 2.09 1.06 5.69 3.43 5.69 8.15 0 1.19-.88 2.24-1.06 2.94-.18.59-.53 1.06-.71 1.41-2.12-2.12-4.95-3.53-7.77-3.53-2.09 0-3.35 1.41-3.35 3.18 0 1.41.88 3.35 2.65 3.77.71.47 1.41 1.06 1.65 1.77.24.47.47 1.06.47 1.65 0 .24-.12 1.06-1.06 2.12-.35 1.06-.82 1.88-.59 2.65.24.71.59 1.3.94 1.88l1.18 1.41c1.53 2.24 3.88 4.36 6.59 4.36q1.18 0 1.65-.12c2.12-.59 3.3-2.59 3.53-5.41.12-2.83-.47-4.95-1.42-7.18"/></svg>
+                        </div>
+                        <span class="social-name">Telegram</span>
+                        <span class="social-handle">@avtoservis_moscow</span>
+                    </a>
+                    <a class="social-card" href="https://wa.me/" target="_blank" rel="noopener">
+                        <div class="social-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M16.75 13.96c-2.69 0-3.96-1.29-4.7-2.31-.75-.99-.89-2.08-.57-3.07.21-.69.57-1.47 1.29-1.95 1.81-1.21 4.63-1.4 6.04-1.21 1.47.21 2.72 1.29 2.72 3.07 0 2.07-1.44 3.47-4.78 5.47zm4.46-10.08c-8.62 0-15.64 6.9-15.64 15.43 0 7.25 5.27 13.17 12 14.29v-8.29H7.63v3.61h3.42v5.05h3.98v-5.05h4.16v-3.61h-2.83v-2.05c0-2.43 1.16-4.12 3.49-4.12 1.14 0 1.58.49 1.99 1.16h3.2c-.02-1.23-.6-3.01-1.96-4.12-2.68-2.18-6.73-2.67-9.58-1.32-1.4.66-2.18 1.58-2.69 2.72-.36.78-.43 1.69-.36 2.53 0 .27.06.64.21 1.07h-.05v3.76h-3.42c-.33 0-.59-.18-.59-.54v-3.42c0-.18.14-.31.31-.31h2.28v-2.39c0-.35.16-.69.53-.93 1.07-.73 2.38-1.23 4.01-1.23 1.58 0 3.08.41 4.13 1.36 1.65 1.48 2.4 3.26 1.95 5.73-.18.9-.45 1.88-.89 2.73-1.29 2.5-3.43 4.05-6.53 4.59v-4.24c0-2.89-1.3-4.66-3.31-4.66-1.21 0-2.29.74-2.87 1.47-.29-.66-.74-1.48-1.42-1.48-.59 0-1.04.4-1.34.99-.78 1.41-1.06 3.07-.38 4.66z"/></svg>
+                        </div>
+                        <span class="social-name">WhatsApp</span>
+                        <span class="social-handle">+7 (495) 000-00-00</span>
+                    </a>
+                    <a class="social-card" href="https://vk.com/" target="_blank" rel="noopener">
+                        <div class="social-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M6.66 12.28c0 .74.25 1.11.63 1.19.39.06.82-.19.82-.96 0-.71-.12-.94-.72-1.38-.29-.22-.6-.29-.95-.29-1.01 0-1.61 1.19-1.61 2.46 0 1.49.79 1.88 1.86 1.88.67 0 .82-.21.89-.33l-1.13-2.73c-.04-.12-.04-.29-.01-.4.06-.28.18-.39.47-.41.23-.04.51-.04.84-.04 1.14 0 1.61.39 1.61 1.08v1.44c0 .61.39 1 .94 1 .6 0 1-.28 1-.83v-2.3c0-.88-.09-1.4-.76-1.64-.4-.14-.82-.2-1.21-.2q-1.177.002-1.764 0c-.68 0-1.23.25-1.48.82-.14.37-.12.72-.12 1.18zm3.73-5.48c-1.15 0-2.24.21-3.27.7-.71.34-1.32.8-1.82 1.37-.54.63-.97 1.36-1.28 2.17h3.27l.34-1.58c.1-.55.16-1.04.16-1.55v-1.11zm3.73 7c-.14-.63-.39-1.29-.72-1.95h4.16c-.13.52-.45 1-.85 1.32-.56.45-1.25.7-1.96.7-1.21 0-1.88-.46-2.16-1.27-.14-.39-.21-.83-.21-1.37 0-1.14.14-1.55.43-2.12h3.12c.09.47.18.95.18 1.48 0 .69-.06 1.03-.18 1.43-.16.51-.39.96-.68 1.32-.42.5-.94.78-1.57.78-.62 0-1.04-.25-1.29-.65-.24-.35-.22-.84-.22-1.39h-2.9c-.18.81-.43 1.59-.78 2.23zm4.27-2.26c-.27-.46-.36-1-.29-1.43.1-.57.37-1.11.8-1.61h1.47c-.46.67-.94 1.29-1.44 1.88-.48.57-.95 1.1-1.39 1.59-.01.01-.01-.02 0-.03zm.9-5.06c-.15-.57-.36-1.07-.67-1.49-.37-.49-.84-.83-1.41-1-.56-.17-1.21-.16-1.88-.01-.74.18-1.26.52-1.56 1.02-.27.43-.39 1-.37 1.55.05 1.57 1.19 3.06 3.06 3.06 1.01 0 1.92-.51 2.34-1.32.19-.37.24-.87.15-1.53-.07-.54-.21-1-.42-1.36z"/></svg>
+                        </div>
+                        <span class="social-name">ВКонтакте</span>
+                        <span class="social-handle">vk.com/avtoservis_moscow</span>
+                    </a>
+                    <a class="social-card" href="tel:+74950000000">
+                        <div class="social-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.29-.29.65-.29.95 0 .29.29.29.77 0 1.06l-4.59 4.59c-.28.28-.77.29-1.06 0l-2.2-2.2c-.29-.29-.29-.77 0-1.06.3-.3.7-.3 1.05 0z"/><path d="M4 17c0-5 2.5-6.5 5.5-6.5 0 0 1.5 0 2.5-.5h1c2 0 3 1 3 1.5 0 5-5 10-11 5zm12 4h-3v-3c0-5-5-10-10-10S3 7 3 12c0 3.5 2 6.5 5 8.5v3c1-1.5 2-3 5-3 5 0 10-5 10-10z"/></svg>
+                        </div>
+                        <span class="social-name">Телефон</span>
+                        <span class="social-handle">+7 (495) 000-00-00</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-meta">v1.0.1 | Москва, ТТК | 09:00–22:00 | Работаем 365 дней в году</p>
+        </div>
+    </footer>
+
+</body>
+</html>
